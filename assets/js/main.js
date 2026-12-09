@@ -49,7 +49,7 @@
     root.classList.remove('js');
     $$('[style]').forEach((el) => {
       if (el.closest('svg')) return;
-      if (el.matches('.tl-bar, .bar, .margin-bars i')) return;
+      if (el.matches('.tl-bar, .bar, .margin-bars i, .tgt')) return;
       el.removeAttribute('style');
     });
     $$('.hero-arc-path, .orbit-fill').forEach((p) => { p.style.strokeDashoffset = 0; });
@@ -135,7 +135,7 @@
     $$('.solutions .card, .solutions .lever').forEach((c) => c.classList.add('is-in'));
     const od = $('.orbit-dot');
     if (od) { od.setAttribute('cx', '51.1'); od.setAttribute('cy', '51.1'); }
-    const on = $('#orbit-num'); if (on) on.textContent = '04';
+    const on = $('#orbit-num'); if (on) on.textContent = '03';
     return;
   }
 
@@ -370,7 +370,7 @@
     let progTl = null;
     let inView = false;
 
-    const builders = [buildPricing, buildService, buildDocs, buildForecast];
+    const builders = [buildSeq, buildSeq, buildSeq, buildSeq, buildDocs, buildSeq];
 
     function show(i, autoplay = true) {
       active = i;
@@ -430,38 +430,21 @@
     }
 
     /* --- demo builders --- */
-    function buildPricing(el) {
+    // Generic sequence: every [data-step] fades in, in order. Its value is the pause before it, in seconds.
+    // Counters, target bars and chips inside a step play with it.
+    function buildSeq(el) {
       const steps = $$('[data-step]', el);
-      const chips = $$('[data-chip]', el);
-      const bars = $$('.margin-bars i', el);
-      const counts = $$('.count', el);
-      chips.forEach((c) => c.classList.remove('on'));
+      $$('[data-chip]', el).forEach((c) => c.classList.remove('on'));
       g.set(steps, { opacity: 0, y: 12 });
-      g.set(bars, { scaleY: 0 });
-      counts.forEach((c) => { c.textContent = fmtCount(c, 0); });
+      g.set($$('.tgt i', el), { scaleX: 0 });
+      $$('.count', el).forEach((c) => { c.textContent = fmtCount(c, 0); });
       const tl = g.timeline({ delay: 0.3 });
-      tl.to(steps[0], { opacity: 1, y: 0, duration: 0.5 })
-        .to(steps[1], { opacity: 1, y: 0, duration: 0.4 }, '+=0.4');
-      chips.forEach((c) => tl.add(() => c.classList.add('on'), '+=0.5'));
-      tl.to(steps[2], { opacity: 1, y: 0, duration: 0.5 }, '+=0.4')
-        .to(steps[3], { opacity: 1, y: 0, duration: 0.5 }, '+=0.5')
-        .to(bars, { scaleY: 1, duration: 0.8, stagger: 0.07, ease: 'power3.out' }, '<');
-      counts.forEach((c) => tl.add(countUp(c), '<+=0.2'));
-      return tl;
-    }
-
-    function buildService(el) {
-      const steps = $$('[data-step]', el);
-      const chips = $$('[data-chip]', el);
-      chips.forEach((c) => c.classList.remove('on'));
-      g.set(steps, { opacity: 0, y: 14 });
-      const tl = g.timeline({ delay: 0.3 });
-      tl.to(steps[0], { opacity: 1, y: 0, duration: 0.5 })
-        .to(steps[1], { opacity: 1, y: 0, duration: 0.4 }, '+=0.5');
-      chips.forEach((c) => tl.add(() => c.classList.add('on'), '+=0.55'));
-      tl.to(steps[2], { opacity: 1, y: 0, duration: 0.5 }, '+=0.5')
-        .to(steps[3], { opacity: 1, y: 0, duration: 0.5 }, '+=0.9')
-        .to(steps[4], { opacity: 1, y: 0, duration: 0.5 }, '+=0.4');
+      steps.forEach((s, i) => {
+        tl.to(s, { opacity: 1, y: 0, duration: 0.45 }, i ? '+=' + (s.dataset.step || 0.35) : 0);
+        $$('.count', s).forEach((c) => tl.add(countUp(c), '<'));
+        $$('.tgt i', s).forEach((f) => tl.to(f, { scaleX: 1, duration: 0.8, ease: 'power3.out' }, '<+=0.1'));
+        $$('[data-chip]', s).forEach((c) => tl.add(() => c.classList.add('on'), '+=0.45'));
+      });
       return tl;
     }
 
@@ -491,20 +474,6 @@
       return tl;
     }
 
-    function buildForecast(el) {
-      const bars = $$('.bar i', el);
-      const note = $('[data-step]', el);
-      const counts = $$('.count', el);
-      g.set(bars, { scaleY: 0 });
-      g.set(note, { opacity: 0, y: 8 });
-      counts.forEach((c) => { c.textContent = fmtCount(c, 0); });
-      const tl = g.timeline({ delay: 0.3 });
-      counts.forEach((c) => tl.add(countUp(c), 0));
-      tl.to(bars, { scaleY: 1, duration: 1, stagger: 0.08, ease: 'power3.out' }, 0.2)
-        .to(note, { opacity: 1, y: 0, duration: 0.5 }, '+=0.3');
-      return tl;
-    }
-
     // data-dec: decimals to show. data-money: thousands separators (en-US).
     function fmtCount(elm, v) {
       const dec = +(elm.dataset.dec || 0);
@@ -525,7 +494,7 @@
         const b = $$('b', s);
         b.forEach((x, k) => { x.style.opacity = k === b.length - 1 ? 1 : 0; });
       });
-      $$('.bar i, .margin-bars i', el).forEach((b) => { b.style.transform = 'none'; });
+      $$('.bar i, .margin-bars i, .tgt i', el).forEach((b) => { b.style.transform = 'none'; });
     }
   }
 

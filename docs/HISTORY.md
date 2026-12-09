@@ -235,3 +235,38 @@ and back every strong claim with a rule we follow.
   changes."; the Solutions lead is now only "You pick the side where your operation is losing money."; the pricing
   and customer service demo descriptions lost a few words each. Nothing was cut from the hero, statement, process,
   principles, incubation or contact. Roughly a third less text in About.
+
+## 2026-12-08 · The site follows the December pitch deck
+
+- Source: `Tamba-Tech-Apresentacao-Institucional-Revisada-v5.html` (institutional deck, 20 slides). The founder
+  asked for the site to follow it, without the Bemol name and without the founders' faces for now.
+- Positioning: the hero lead now says who it is for ("Applied AI for mid-size companies. We find where it makes
+  or saves money in your business, then build it and run it with your team."). Headline and statement stay.
+- New row after the statement (three facts from the "Who we are" slide). New "Capabilities" row in Solutions
+  (agents, predictive models, computer vision, data engineering). Revenue lever lines now match what is built:
+  credit plans, prices that follow demand, sales targets by seller.
+- New Results section between In practice and How we work: four cases and four more solutions, text only, the
+  client described as "a large retail group in Brazil". A first version showed the deck's real figures and a line naming former employers
+  in About; the founder said no to both the same day, so they never went live. The AI platform is not called by its name because the name
+  points to the client. The credit demo video from the deck is not on the site (the deck itself says to confirm
+  the release first).
+- Process went from four steps to the deck's three (Find, Build, Operate), with the comparison group and the
+  line on what the client provides. The implementation card shows the pilot: one process, six to eight weeks.
+- Principles row replaced by the deck's Security slide. Contact headline follows the deck's closing slide.
+- Not taken from the deck: the anchor partner slide, the team slide (photos and names), partner logos. The
+  Incubation section stays although the deck does not mention it.
+- ES and PT entries added for every new string. Checked with headless Chrome (static layout) at 1440 and 390,
+  in EN and PT. Animations not rechecked in a real browser.
+- Second deck the same day (`Tamba Tech - Apresentação.html`, shorter, names the client in its cases). Taken
+  from it, without the name: "Proven, not theoretical", "More than chatbots", the duration of each step (2 to 4
+  weeks, pilot 6 to 8 weeks, ongoing), the fleet safety case (cab cameras, phone use, seat belts) and the
+  "what this means for you" line that now closes each case card. The catalog moved to "Also running", now five
+  columns. Left out: its figures, the typical week chart (22 of 31 hours) and the order flow diagram (WhatsApp
+  to ERP to credit and price models to live panel), which would each need a new animated mock.
+- Demos (same day, founder: "put the deck's demos"): the In practice section went from four tabs to six, all
+  from the decks' illustrative screens. Credit now shows the score, the funnel (12 plans built, 8 pass the risk
+  check, 3 reach the checkout) and the approved plan instead of a monthly rate. Customer service ends with the
+  handoff to a person. New: sales cockpit, price review queue, social listening. Back office uses the deck's
+  intake rows. The forecasting tab is gone (the decks only have a small chart for it). One generic builder
+  (`buildSeq`) replaced the per-demo ones. Not built: the order flow diagram and the typical week chart. The
+  hero mock was left as it was. Checked static layout only; the new animation code has not run in a real browser.

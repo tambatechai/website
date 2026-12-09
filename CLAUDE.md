@@ -107,25 +107,49 @@ CDN scripts (pinned versions, loaded with `defer`): GSAP 3.12.5, ScrollTrigger 3
    on scroll. On mobile the card sits under the buttons.
 4. **Statement** (ivory): words light up one by one with scroll (`[data-words]`). "Every project we take on has
    one job: more revenue or less cost."
+4b. **Who we are** (`.principles.fit`, since 2026-12-08): three facts in a row. Built for mid-size companies,
+   US and Brazil, Proven, not theoretical.
 5. **Solutions** `#solutions`: "Two ways it pays for itself." Two lever cards (`.levers`): More revenue (light)
    and Lower cost (navy), each with 4 product lines, a link to the form that preselects the interest, and a strip
    of product UI cropped by the card's bottom edge (`.lever-shot`: a WhatsApp sale on the revenue card, an
    accounts payable list on the cost card; their replies and status pills appear when the card scrolls in).
-   Below, "How we deliver": bento with 3 equal cards (Implementation, Proven solutions, Incubation).
-6. **In practice** `#practice` (navy): 4 auto-playing tabs with mock UIs, each labeled with its lever:
-   Revenue · Pricing (credit rate at checkout, net margin +0.9 pts), Cost · Customer service ($3.80 instead of $11),
-   Cost · Back office (61 hours back this week), Cost · Forecasting ($18,400 not overbought).
-   8 seconds each, progress bar, pause when off screen. Labeled "Illustrative examples." The customer service demo
-   sits in a phone frame (`.device-phone`); the others in an app window with the three-dot bar.
+   Below, "Capabilities" (`.principles-grid.caps`): AI agents, Predictive models, Computer vision, Data
+   engineering. Then "How we deliver": bento with 3 equal cards (Implementation: a pilot with a measured goal,
+   diagnosis two to four weeks, pilot six to eight; Proven solutions; Incubation).
+6. **In practice** `#practice` (navy): 6 auto-playing tabs with mock UIs taken from the pitch decks (2026-12-08),
+   each labeled with its lever: Revenue · Credit (score 742, 12 plans built, 8 pass, 3 reach the checkout),
+   Cost · Customer service (handoff to Ana with the full history), Revenue · Sales cockpit (stores A, B, C against
+   target), Revenue · Pricing (price review queue: raise, keep, lower), Cost · Back office (order by voice, supplier
+   invoice, quote request posted to the system), Marketing · Social listening (logo, speech and on-screen text
+   found in a video). 8 seconds each, progress bar, pause when off screen. Footnote: "Illustrative examples.
+   Names and numbers are fictional." The customer service demo sits in a phone frame (`.device-phone`); the
+   others in an app window with the three-dot bar.
+   Building one: every element with `data-step` fades in, in DOM order (`buildSeq` in `main.js`; the attribute
+   value is the pause before it, in seconds); `data-chip` chips, `.count` counters and `.tgt` target bars inside a
+   step play with it. Tables use `.tbl-head` / `.tbl-row` with a column class (`.tbl-3`, `.tbl-c`, `.tbl-4`,
+   `.tbl-s`) and `.pill` for status. Back office keeps its own builder (`buildDocs`, status pills that swap).
+   A new tab needs its builder added to the `builders` array, in tab order.
    Counters: `.count` with `data-to`, optional `data-dec` (decimals) and `data-money` (thousands separators).
-7. **How we work** `#process`: pinned on desktop. Steps: Find the money, Adapt, Prove it, Spread it. The orbit fills
-   with scroll, the dot rides the tip, number 01 to 04. Only the active step shows its description (accordion).
-8. **Principles**: 4 columns (Production first, Paid back, Your data stays yours, Two markets).
+   The hero mock is older than these demos and still shows a monthly rate and "+0.9 pts".
+6b. **Results** `#results` (ivory, since 2026-12-08): "Already running in a real operation." Four case cards
+   (`.cases` / `.case`), text only, each closing with what it means for the visitor (`.case-you`): Credit,
+   Customer service, Fleet safety, AI workspace. Then "Also running" (`.principles-grid.also`, 5 columns): Sales
+   cockpit, Pricing and elasticity, Product catalog, Real-time logistics, Social listening. **The client is never named**
+   ("a large retail group in Brazil"), neither is its AI platform (the site says "AI workspace"), and **none of
+   the client's figures appear** (founder, 2026-12-08).
+7. **How we work** `#process`: pinned on desktop. Steps (pitch deck, 2026-12-08): Find (2 to 4 weeks), Build
+   (pilot, 6 to 8 weeks), Operate (ongoing), the duration in `.p-when` on the right of each step name. The orbit
+   fills with scroll, the dot rides the tip, number 01 to 03 (the reduced-motion branch in `main.js` hard-codes
+   the last number). Only the active step shows its description (accordion). Under the steps, one line on what
+   the client provides (`.process-note`).
+8. **Security** `#security` (`.principles.security`, replaced the Principles row on 2026-12-08): "Your data stays
+   yours." 4 columns (Isolated environment, You control access, Works with your systems, A person approves
+   what matters).
 9. **Incubation** `#incubation` (navy): symbol explained (T, ring, dot), symbol draws on enter.
 10. **Origin / About** `#about`: "Adapt. Transform. Scale." slide in; tambaqui story; the river video (`.river`,
     muted loop, loads when within 600px, plays only while 20% visible, poster only under reduced motion); 4 trait
     cards (Adapt, Transform, Spread, Connect) each with "In the river" / "In our work"; "Tamba is not the product."
-11. **Contact** `#contact` (navy): "Let's find the money in your operation." Interest pills: More revenue,
+11. **Contact** `#contact` (navy): "Let's pick the first process to improve." Interest pills: More revenue,
     Lower cost, Incubation. Question: "Where is your operation losing money today?" The form composes a
     `mailto:` to `CONTACT_EMAIL` in `main.js`.
 12. **Footer**.
@@ -199,6 +223,12 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
   in docs/HISTORY.md (2026-11-03): lanczos scale to 1080p, 30 fps, light `hqdn3d` denoise (the water is noisy and
   eats bitrate), VP9 two-pass with a 5 Mbps cap, x264 CRF 23 with a 5 Mbps cap. Do not use the browser
   MediaRecorder route again: real-time encoding looked soft. (The seal was used until 2026-11-03.)
+- **The two pitch decks of December 2026 are the content source** (founder, 2026-12-08; the institutional
+  deck "Revisada v5" and the shorter "Tamba Tech - Apresentação", both HTML, kept by the founder outside the repo): positioning is applied AI for
+  mid-size companies; find, build, operate; pilot with a measured goal against a comparison group. The founder
+  asked for the site to follow it **without the Bemol name and without the founders' faces or names, for now**.
+  Also out, by the founder's call the same day: the deck's real client figures (gross profit, sales volume,
+  resolution rates, costs) and the line naming former employers.
 - **Bemol is not on the site until there is an official OK** (founder, 2026-11-03, after a few hours with an
   "Anchor partner" band under the hero). When the OK comes, rebuild the band from the 2026-11-03 entry in
   `docs/HISTORY.md` (logo from bemol.com.br in its own colors, link to https://www.bemol.com.br) and add ES/PT

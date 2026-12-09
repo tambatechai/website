@@ -879,3 +879,84 @@ html:not(.js) .preloader { display: none; }
   .campus figcaption { flex-direction: column; align-items: flex-start; gap: 14px; }
   .campus figcaption img { width: 140px; }
 }
+
+/* ---------- 2026-12-08 · pitch deck update: who we are, capabilities, results, security ---------- */
+.fit .principles-grid { grid-template-columns: repeat(3, 1fr); }
+.caps { margin-bottom: clamp(64px, 9vw, 120px); }
+.results { padding: clamp(100px, 14vw, 180px) 0 clamp(40px, 6vw, 80px); }
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: clamp(64px, 9vw, 120px); }
+.case {
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: clamp(28px, 3.4vw, 48px);
+  display: flex; flex-direction: column;
+}
+.case h3 { font-weight: 600; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 12px; }
+.case-text { margin: 0 0 28px; color: var(--slate); max-width: 32em; }
+.case-you { margin: auto 0 0; padding-top: 20px; border-top: 1px solid var(--line-light); font-size: 15px; }
+.p-when { margin-left: auto; font-weight: 400; font-size: 13px; letter-spacing: 0; color: var(--slate); white-space: nowrap; }
+.security { padding-top: clamp(60px, 8vw, 110px); }
+.process-note { margin: 20px 0 0; font-size: 14px; color: var(--slate); max-width: 34em; }
+.also { grid-template-columns: repeat(5, 1fr); }
+.also .principle { padding-right: 20px; }
+.also .principle + .principle { padding-left: 20px; }
+@media (max-width: 1020px) {
+  .fit .principles-grid { grid-template-columns: 1fr 1fr; }
+  .also { grid-template-columns: 1fr 1fr; }
+  .also .principle:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .cases { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .fit .principles-grid { grid-template-columns: 1fr; }
+  .also { grid-template-columns: 1fr; }
+  .also .principle, .also .principle + .principle { padding-left: 0; padding-right: 0; }
+}
+
+/* ---------- 2026-12-08 · demos from the pitch deck: tables, pills, target bars ---------- */
+.tbl { padding: 10px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.tbl-head, .tbl-row { display: grid; align-items: center; gap: 14px; border-bottom: 1px solid var(--line-light); }
+.tbl-3 { grid-template-columns: 1.5fr 1fr 84px; }
+.tbl-c { grid-template-columns: 0.8fr 0.9fr 1.6fr; }
+.tbl-4 { grid-template-columns: 1.2fr 1fr 1fr 78px; }
+.tbl-s { grid-template-columns: 52px 128px 1fr; }
+.tbl-head { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); padding: 12px 0; }
+.tbl-row { padding: 18px 0; font-size: 14px; }
+.tbl-row strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tbl-3 > :last-child, .tbl-4 > :last-child { justify-self: end; }
+.tbl .dash-note { margin-top: auto; padding-top: 22px; }
+.pill {
+  justify-self: start; font-weight: 400; font-size: 12px; white-space: nowrap;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--white); border: 1px solid var(--line-light); color: var(--slate);
+}
+.pill.ok { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.pill.flag { border-color: var(--gold-dark); color: var(--gold-text); }
+.tgt { display: flex; align-items: center; gap: 12px; }
+.tgt > span { flex: 1; height: 6px; border-radius: 3px; background: var(--line-light); overflow: hidden; }
+.tgt i { display: block; height: 100%; width: var(--w); background: var(--navy); border-radius: 3px; transform-origin: left; }
+.tgt-low i { background: var(--gold-dark); }
+.tgt b { font-weight: 600; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.price .plans { margin-top: -6px; }
+.price .tbl-head { padding: 8px 0; }
+.price .tbl-row { padding: 11px 0; font-size: 13.5px; }
+.sale .sep { font-style: normal; margin: 0 8px; }
+.sale strong b { font-weight: 600; }
+.sale strong > span { font-weight: 400; font-size: 13px; letter-spacing: 0; color: var(--slate); margin-right: 4px; }
+.device-phone .resolved { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .tbl { padding: 6px 18px 18px; }
+  .tbl-head, .tbl-row { gap: 8px; }
+  .tbl-head { font-size: 10.5px; letter-spacing: 0.08em; }
+  .tbl-row, .price .tbl-row { font-size: 13px; }
+  .tbl-s { grid-template-columns: 44px auto 1fr; }
+  .tbl-c { grid-template-columns: 0.9fr 1fr 1.3fr; }
+  .tgt { gap: 8px; }
+  .pill { padding: 3px 9px; font-size: 11px; }
+  .tbl-3 { grid-template-columns: 1.4fr 0.8fr 70px; }
+  .tbl-4 { grid-template-columns: 1.2fr 0.9fr 0.9fr 62px; }
+  .tbl-row > span:first-child { white-space: nowrap; }
+  .demo .offer strong { font-size: 18px; }
+  .demo .sale { padding: 12px 14px; font-size: 13px; }
+  .doc-name { white-space: normal; }
+}

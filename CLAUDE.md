@@ -255,7 +255,7 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ## Deployment
 
 - Hosting: **GitHub Pages**, from branch `main`, root folder. Repo is **public** (founder's decision, Brand/ included).
-- GitHub organization `tambatechai` (https://github.com/tambatechai), owner account `lucastambatechai`, email `lucas@tambatech.ai`. Repo: `tambatechai/website`, remote `origin` over SSH (key `~/.ssh/id_ed25519` on the founder's Mac).
+- GitHub organization `tambatechai` (https://github.com/tambatechai), owner account `lucastambatechai`, email `lucas@tambatech.ai`. Repo: `tambatechai/website`, remote `origin` is `git@github.com-tamba:tambatechai/website.git`: the `github.com-tamba` host alias in `~/.ssh/config` on the founder's Mac picks the key `~/.ssh/id_ed25519_tambatech` (account `lucastambatechai`). Plain `git@github.com` authenticates as another account there and the push is denied.
 - `CNAME` file holds `tambatech.ai`. `.nojekyll` disables Jekyll so files are served as is.
 - Git identity for this repo (local config): Lucas Almeida <lucas@tambatech.ai>.
 - Domain `tambatech.ai` is registered at **GoDaddy**, DNS on GoDaddy (ns03/ns04.domaincontrol.com).

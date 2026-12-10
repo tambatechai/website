@@ -270,3 +270,23 @@ and back every strong claim with a rule we follow.
   intake rows. The forecasting tab is gone (the decks only have a small chart for it). One generic builder
   (`buildSeq`) replaced the per-demo ones. Not built: the order flow diagram and the typical week chart. The
   hero mock was left as it was. Checked static layout only; the new animation code has not run in a real browser.
+
+## 2026-12-09 · Brand v2: ink and chartreuse, Geist, new symbol
+
+- Why: the other founders opened the site after the December decks went in and said the color had not changed.
+  The decks and the new Brand Guide (v2, November 2026, `Brand/Tamba Tech - Brand Guide.pdf`) use blue black and
+  chartreuse. The founder asked for the site to follow the deck colors and the guide.
+- Colors: navy, ivory and gold replaced by ink #10151C, paper #F4F5F1, mist #EEF0EC, signal #C9E055 (on ink only),
+  signal deep #64901A (small graphics on light), slate and steel. CSS tokens renamed to match (`--ink`, `--paper`,
+  `--signal` and so on).
+- Green follows the guide: no green buttons (`.btn-gold` became `.btn-primary`, mist on ink, ink on light), no
+  green text on light (overlines on light are slate, links are ink), "Transform." in the About words lost its
+  color because headlines are one color.
+- Type: Sora replaced by Geist 300/400/500/700. Titles went from 600 to 500, numbers to 700. Overline 12px, 0.14em.
+- Logo: official kit files in `assets/brand/` (lockup on dark, lockup ink, symbols, app icon, favicon). The old
+  gold files were removed from `assets/brand/` (still in `Brand/tamba-logos/`). Inline symbols (preloader,
+  Incubation, arcs, process orbit) use the v2 geometry: the T is a bar on a separate stem.
+- Mobile: the hero arc moved up (`top: -63vw`) because the Geist headline sat under it.
+- `Brand/v2/` is git ignored: the kit zip carries team photos and Bemol material that needs approval.
+- Not done: the guide's preloader motion (dot travels the orbit, then the bar settles, under 1.2 s), a 1200x630
+  social image, and the Incubation legend still says "The ring" where the guide says "orbit".

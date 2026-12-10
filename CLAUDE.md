@@ -39,41 +39,58 @@ Check before finishing any copy change:
 grep -nP "[\x{2014}\x{2013}]" index.html assets/js/main.js assets/css/style.css   # must print nothing
 ```
 
-## Brand (source: `Brand/Tamba Tech - Identidade Visual.pdf`)
+## Brand (source: `Brand/Tamba Tech - Brand Guide.pdf`, v2, November 2026)
+
+The site moved to brand v2 on 2026-12-09 (founder: "follow the colors of the new deck" and the Brand Guide). The
+navy and gold identity (`Brand/Tamba Tech - Identidade Visual.pdf`, `Brand/tamba-logos/`) is retired. The full kit
+(logos, tokens, brief) is in `Brand/v2/`, which is **git ignored**: it holds team photos and Bemol material that
+needs approval, and this repo is public.
 
 **Colors** (CSS tokens in `:root` of `assets/css/style.css`)
 | Token | Hex | Use |
 |---|---|---|
-| `--navy` | #0B1B33 | Main. Hero, dark sections, text on light |
-| `--navy-up` | #13274A | Cards on navy |
-| `--ivory` | #F6F3EC | Default light background |
-| `--gold` | #C9A24B | Accent **on navy only** |
-| `--gold-dark` | #A8862F | Symbol and large text on light |
-| `--gold-text` | #7A5F22 | Small gold text on light |
-| `--slate` | #5A6478 | Support text on light |
-| `--mist` | #94A0B5 | Support text on navy |
+| `--ink` | #10151C | Main. Hero, dark sections, footer, text on light |
+| `--ink-raised` | #1A212B | Cards and panels on ink |
+| `--paper` | #F4F5F1 | Default light background |
+| `--mist` | #EEF0EC | Text on ink |
+| `--signal` | #C9E055 | Chartreuse. **On ink only**: symbol, orbit, overlines, small data labels |
+| `--signal-deep` | #64901A | Small graphics on light (dots, bars, thin lines). **Never text** |
+| `--slate` | #58606B | Support text and overlines on light |
+| `--steel` | #858D97 | Support text on ink |
+| `--line-light` / `--line-dark` | #DCDFD8 / #262E39 | Hairlines and card borders |
 
-- Proportion 60% backgrounds / 30% text and neutrals / **10% gold**. Gold is seasoning.
-- Never white text on gold. Gold buttons use navy text.
-- Never light gold (#C9A24B) on light backgrounds.
+- Proportion about 60% ink or paper, 38% text and neutrals, **2% green**. Green is a signature, not a call to action.
+- **Buttons are never green.** Primary (`.btn-primary`): mist fill with ink text on ink, ink fill with mist text on
+  light (the nav CTA swaps with `data-on`). Secondary: 1.5px border in the text color.
+- Signal on paper or white is 1.3:1: never as text, lines or the bare symbol on light.
+- **Headlines are one color** (ink on light, mist on ink). No green or gray words inside a title, no highlight
+  block behind words.
 - No gradients, glows or drop shadows. (A soft fade mask on the ticker list is the only exception.)
 - Contrast: 4.5:1 for text, 3:1 from 24px.
 
-**Type:** Sora only (Google Fonts, weights 300/400/600). Display 600, lead 300, body 400,
-overline 13px uppercase with 0.16em tracking.
+**Type:** Geist only (Google Fonts, weights 300/400/500/700). Titles and headings 500, body 400, lead 300.
+**700 is for numbers and results only** (counters, prices, the orbit number). Overline 12px uppercase, weight 500,
+0.14em tracking, signal on ink (`.overline.signal`) and slate on light (`.overline.muted`).
 
 **Logo and symbol**
-- Symbol = T (the core, the hub) + open ring (the ecosystem) + dot (each company that enters the orbit).
-- Always one color. Ring always open. **Dot always at the end of the orbit.** Never stretch, tilt or rotate.
-- Wordmark "tamba" Sora 600 + "tech" Sora 300, lowercase, never "Tamba Tech" capitalized inside the logo.
-- On navy: symbol #C9A24B, "tamba" #F6F3EC, "tech" #C9A24B. On light: symbol #A8862F, "tamba" #0B1B33, "tech" #A8862F.
-- Files in `assets/brand/` (copied from `Brand/tamba-logos/`). Use `...para-fundo-escuro.svg` on navy, `...para-fundo-claro.svg` on light.
+- Symbol = a T in two pieces (a bar resting on a separate stem: the solution that already works and the client's
+  operation) + open orbit (the ecosystem) + dot (each company that enters the orbit).
+- Always one color. Orbit always open. **Dot always at the end of the orbit.** Never stretch, tilt, rotate, redraw
+  or recolor. Never join the bar and the stem, except in the reduced version (favicon, below 24px).
+- Wordmark "tamba" Geist 700 + "tech" Geist 300, lowercase, joined, **same color** ("tech" is never green).
+- On ink: signal symbol, mist wordmark (`tamba-lockup-on-dark.svg`). On light: all ink (`tamba-lockup-ink.svg`,
+  used by the nav) or the ink symbol inside the signal block.
+- Files in `assets/brand/` are copies from the kit (`Brand/v2/.../01-logo`), wordmark already in outlines. Use them
+  as they are.
 
 **Graphic elements**
-- The big open arc with the dot is the signature. Large, bleeding off the edge, **at most one per screen**.
-- The gold dot is used as list bullet, separator (Boston · Brazil) and number highlight.
+- The big open arc with the dot is the signature, in signal on ink. Large, bleeding off the edge, **at most one
+  per screen**.
+- The dot is used as list bullet and separator (Boston · Brazil): signal on ink, signal-deep on light.
 - Avoid AI clichés: brains, node networks, sparkles, robots, futuristic photos.
-- Name origin lives in the story (text), never as a fish illustration. "The visual speaks technology."
+- Name origin lives in the story (text), never as a fish illustration.
+- The guide asks for real, sober photography (people working, operations). The founders' rule of no faces and no
+  Bemol material on the site still stands until they say otherwise.
 
 **Taglines:** "Adapt. Transform. Scale." (main) · "AI that shows up on your P&L." (hero, since 2026-11-02).
 The site's thesis is money in the client's pocket: more revenue or lower cost. Show the dollar figure instead of
@@ -89,7 +106,7 @@ assets/js/main.js       all interactions (one IIFE)
 assets/js/i18n.js       Spanish and Portuguese dictionaries, language detection and the switcher
 assets/brand/           logos and favicons used by the site
 assets/media/           the river video (river.webm, river.mp4, poster) and, temporarily, the other candidate (river-a.*)
-Brand/                  source brand kit (manual PDF, brand thesis PDF, logo exploration). Do not edit.
+Brand/                  source brand material. Brand Guide v2 PDF is current; `v2/` (full kit) is git ignored. Do not edit.
 docs/HISTORY.md         change log and decisions
 ```
 
@@ -101,22 +118,22 @@ CDN scripts (pinned versions, loaded with `defer`): GSAP 3.12.5, ScrollTrigger 3
 2. **Nav**: fixed, glass when scrolled, hides on scroll down, shows on scroll up. Swaps light and dark logo by
    reading the `data-theme` of the section under it. EN · ES · PT switcher before the CTA (stays visible on
    mobile, next to the burger). Mobile: burger with full-screen menu.
-3. **Hero** (navy): two columns. Left, line-mask headline reveal; right, the product (`.hero-visual`): a compact
+3. **Hero** (ink): two columns. Left, line-mask headline reveal; right, the product (`.hero-visual`): a compact
    checkout mock of the credit pricing engine that cycles through three sales (amount, chips, rate) every few
    seconds (`initHeroMockLoop`), paused off screen. The arc draws in behind the card. Content fades and lifts
    on scroll. On mobile the card sits under the buttons.
-4. **Statement** (ivory): words light up one by one with scroll (`[data-words]`). "Every project we take on has
+4. **Statement** (paper): words light up one by one with scroll (`[data-words]`). "Every project we take on has
    one job: more revenue or less cost."
 4b. **Who we are** (`.principles.fit`, since 2026-12-08): three facts in a row. Built for mid-size companies,
    US and Brazil, Proven, not theoretical.
 5. **Solutions** `#solutions`: "Two ways it pays for itself." Two lever cards (`.levers`): More revenue (light)
-   and Lower cost (navy), each with 4 product lines, a link to the form that preselects the interest, and a strip
+   and Lower cost (ink), each with 4 product lines, a link to the form that preselects the interest, and a strip
    of product UI cropped by the card's bottom edge (`.lever-shot`: a WhatsApp sale on the revenue card, an
    accounts payable list on the cost card; their replies and status pills appear when the card scrolls in).
    Below, "Capabilities" (`.principles-grid.caps`): AI agents, Predictive models, Computer vision, Data
    engineering. Then "How we deliver": bento with 3 equal cards (Implementation: a pilot with a measured goal,
    diagnosis two to four weeks, pilot six to eight; Proven solutions; Incubation).
-6. **In practice** `#practice` (navy): 6 auto-playing tabs with mock UIs taken from the pitch decks (2026-12-08),
+6. **In practice** `#practice` (ink): 6 auto-playing tabs with mock UIs taken from the pitch decks (2026-12-08),
    each labeled with its lever: Revenue · Credit (score 742, 12 plans built, 8 pass, 3 reach the checkout),
    Cost · Customer service (handoff to Ana with the full history), Revenue · Sales cockpit (stores A, B, C against
    target), Revenue · Pricing (price review queue: raise, keep, lower), Cost · Back office (order by voice, supplier
@@ -131,7 +148,7 @@ CDN scripts (pinned versions, loaded with `defer`): GSAP 3.12.5, ScrollTrigger 3
    A new tab needs its builder added to the `builders` array, in tab order.
    Counters: `.count` with `data-to`, optional `data-dec` (decimals) and `data-money` (thousands separators).
    The hero mock is older than these demos and still shows a monthly rate and "+0.9 pts".
-6b. **Results** `#results` (ivory, since 2026-12-08): "Already running in a real operation." Four case cards
+6b. **Results** `#results` (paper, since 2026-12-08): "Already running in a real operation." Four case cards
    (`.cases` / `.case`), text only, each closing with what it means for the visitor (`.case-you`): Credit,
    Customer service, Fleet safety, AI workspace. Then "Also running" (`.principles-grid.also`, 5 columns): Sales
    cockpit, Pricing and elasticity, Product catalog, Real-time logistics, Social listening. **The client is never named**
@@ -145,11 +162,11 @@ CDN scripts (pinned versions, loaded with `defer`): GSAP 3.12.5, ScrollTrigger 3
 8. **Security** `#security` (`.principles.security`, replaced the Principles row on 2026-12-08): "Your data stays
    yours." 4 columns (Isolated environment, You control access, Works with your systems, A person approves
    what matters).
-9. **Incubation** `#incubation` (navy): symbol explained (T, ring, dot), symbol draws on enter.
+9. **Incubation** `#incubation` (ink): symbol explained (T, ring, dot), symbol draws on enter.
 10. **Origin / About** `#about`: "Adapt. Transform. Scale." slide in; tambaqui story; the river video (`.river`,
     muted loop, loads when within 600px, plays only while 20% visible, poster only under reduced motion); 4 trait
     cards (Adapt, Transform, Spread, Connect) each with "In the river" / "In our work"; "Tamba is not the product."
-11. **Contact** `#contact` (navy): "Let's pick the first process to improve." Interest pills: More revenue,
+11. **Contact** `#contact` (ink): "Let's pick the first process to improve." Interest pills: More revenue,
     Lower cost, Incubation. Question: "Where is your operation losing money today?" The form composes a
     `mailto:` to `CONTACT_EMAIL` in `main.js`.
 12. **Footer**.
@@ -169,7 +186,8 @@ CDN scripts (pinned versions, loaded with `defer`): GSAP 3.12.5, ScrollTrigger 3
   unreachable while pinned. Test at 1440×800.
 - On mobile the hero arc sits in the top right corner (above the headline), never crossing text.
 - Lenis drives scrolling. Anchor links go through `lenis.scrollTo`. ScrollTrigger is updated from Lenis.
-- Keep the symbol geometry exact: `M32 5 A27 27 0 1 0 51.1 51.1` with the dot at (51.1, 51.1), viewBox 0 0 64 64.
+- Keep the symbol geometry exact (brand v2): orbit `M32 4.5 A27.5 27.5 0 1 0 51.4 51.4` stroke 4.5, dot r 5 at
+  (51.4, 51.4), bar `rect 18,18 28x9 rx4.5`, stem `rect 27,30 10x16 rx5`, viewBox 0 0 64 64.
 
 ## Run and verify
 

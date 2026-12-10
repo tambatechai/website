@@ -134,7 +134,7 @@
     staticHero();
     $$('.solutions .card, .solutions .lever').forEach((c) => c.classList.add('is-in'));
     const od = $('.orbit-dot');
-    if (od) { od.setAttribute('cx', '51.1'); od.setAttribute('cy', '51.1'); }
+    if (od) { od.setAttribute('cx', '51.4'); od.setAttribute('cy', '51.4'); }
     const on = $('#orbit-num'); if (on) on.textContent = '03';
     return;
   }
